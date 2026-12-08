@@ -1,0 +1,68 @@
+name: MarketPulse CI fast
+
+on:
+  push:
+    branches: [deltaci]
+  pull_request:
+    branches: [deltaci]
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  lint:
+    name: Lint & Style Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install isort flake8 flake8-bugbear
+      - run: isort --check-only --diff .
+      - run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+      - run: >
+          flake8 . --count --exit-zero --max-line-length=120
+          --max-complexity=12 --statistics
+          --extend-ignore=E203,W503,W504
+
+  test:
+    name: Unit & Integration Tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install core dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install langgraph langchain langchain-core langchain-openai langchain-community langchain-google-genai yfinance pandas requests python-dotenv pydantic pytest pytest-asyncio
+      - name: Run unit tests
+        run: pytest tests/test_agents.py -v --tb=short --junitxml=junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-${{ matrix.python-version }}
+          path: junit.xml
+
+  security:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install bandit
+      - run: bandit -r . -x ./tests -ll
