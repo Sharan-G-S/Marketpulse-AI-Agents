@@ -1,0 +1,20 @@
+name: fastlane-ci-full
+
+on:
+  push:
+    branches: [main, fastlane-ci]
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start a traced full run
+        env:
+          FASTLANE_CI_API_URL: ${{ vars.FASTLANE_CI_API_URL }}
+          FASTLANE_CI_SERVICE_TOKEN: ${{ secrets.FASTLANE_CI_SERVICE_TOKEN }}
+        run: |
+          curl -fsS --retry 3 -X POST "$FASTLANE_CI_API_URL/v1/runs" \
+            -H 'content-type: application/json' \
+            -H "Authorization: Bearer $FASTLANE_CI_SERVICE_TOKEN" \
+            -d "{\"repo\":\"${{ github.repository }}\",\"head_sha\":\"${{ github.sha }}\",\"base_ref\":\"${{ github.ref_name }}\",\"branch\":\"${{ github.ref_name }}\",\"mode\":\"full\",\"trace\":true,\"requested_by\":\"${{ github.actor }}\",\"source\":\"github\"}"

@@ -1,0 +1,21 @@
+name: fastlane-ci-pr
+
+on:
+  pull_request:
+    branches: [main, fastlane-ci]
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start a selected run for the pull request
+        env:
+          FASTLANE_CI_API_URL: ${{ vars.FASTLANE_CI_API_URL }}
+          FASTLANE_CI_SERVICE_TOKEN: ${{ secrets.FASTLANE_CI_SERVICE_TOKEN }}
+          FASTLANE_CI_MODE: ${{ vars.FASTLANE_CI_MODE || 'pr' }}
+        run: |
+          curl -fsS --retry 3 -X POST "$FASTLANE_CI_API_URL/v1/runs" \
+            -H 'content-type: application/json' \
+            -H "Authorization: Bearer $FASTLANE_CI_SERVICE_TOKEN" \
+            -d "{\"repo\":\"${{ github.repository }}\",\"pr_number\":${{ github.event.pull_request.number }},\"head_sha\":\"${{ github.event.pull_request.head.sha }}\",\"base_ref\":\"${{ github.event.pull_request.base.ref }}\",\"branch\":\"${{ github.event.pull_request.head.ref }}\",\"mode\":\"$FASTLANE_CI_MODE\",\"requested_by\":\"${{ github.actor }}\",\"source\":\"github\"}"

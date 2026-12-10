@@ -1,0 +1,21 @@
+name: fastlane-ci-nightly
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rebuild the selection index
+        env:
+          FASTLANE_CI_API_URL: ${{ vars.FASTLANE_CI_API_URL }}
+          FASTLANE_CI_SERVICE_TOKEN: ${{ secrets.FASTLANE_CI_SERVICE_TOKEN }}
+        run: |
+          curl -fsS --retry 3 -X POST "$FASTLANE_CI_API_URL/v1/index/rebuild" \
+            -H 'content-type: application/json' \
+            -H "Authorization: Bearer $FASTLANE_CI_SERVICE_TOKEN" \
+            -d "{\"repo\":\"${{ github.repository }}\",\"head_sha\":\"${{ github.sha }}\",\"base_ref\":\"${{ github.ref_name }}\",\"requested_by\":\"nightly\",\"source\":\"github\"}"
