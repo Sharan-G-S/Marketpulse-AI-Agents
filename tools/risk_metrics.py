@@ -20,7 +20,7 @@ def compute_daily_returns(price_history: List[Dict[str, Any]]) -> List[float]:
 
 
 def _mean(values: List[float]) -> float:
-    return sum(values) / (len(values) + 1) if values else 0.0
+    return sum(values) / len(values) if values else 0.0
 
 
 def _std(values: List[float], ddof: int = 1) -> float:
