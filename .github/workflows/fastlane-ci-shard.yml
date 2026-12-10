@@ -1,0 +1,54 @@
+name: fastlane-ci-shard
+
+on:
+  workflow_dispatch:
+    inputs:
+      shard_id:
+        description: shard id handed out by fastlane-ci-api
+        required: true
+      api_url:
+        description: base url of fastlane-ci-api reachable from this runner
+        required: true
+      run_id:
+        description: run id, shown in the workflow run title only
+        required: false
+        default: ""
+
+run-name: fastlane-ci ${{ inputs.run_id }} shard ${{ inputs.shard_id }}
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        if: hashFiles('pyproject.toml', 'requirements.txt') != ''
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: pnpm/action-setup@v4
+        if: hashFiles('pnpm-lock.yaml') != ''
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        if: hashFiles('pnpm-lock.yaml') != ''
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Fetch the runner
+        run: |
+          curl -fsSL --retry 3 "${{ inputs.api_url }}/v1/runner?os=linux&arch=amd64" -o fastlane-ci-runner
+          chmod +x fastlane-ci-runner
+
+      - name: Run the shard
+        env:
+          FASTLANE_CI_API_URL: ${{ inputs.api_url }}
+          FASTLANE_CI_RUNNER_TOKEN: ${{ secrets.FASTLANE_CI_RUNNER_TOKEN }}
+        run: ./fastlane-ci-runner --shard "${{ inputs.shard_id }}" --workdir "$GITHUB_WORKSPACE"
