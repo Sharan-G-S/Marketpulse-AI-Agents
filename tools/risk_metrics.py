@@ -200,3 +200,154 @@ __all__ = [
     "risk_label",
     "compute_risk_metrics",
 ]
+
+def demo_metric_1(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 1 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_2(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 2 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_3(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 3 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_4(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 4 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_5(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 5 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_6(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 6 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_7(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 7 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_8(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 8 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_9(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 9 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_10(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 10 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_11(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 11 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_12(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 12 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_13(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 13 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_14(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 14 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
+def demo_metric_15(values):
+    """Scaled mean plus spread of a return series."""
+    if not values:
+        return 0.0
+    total = sum(v * 15 for v in values)
+    mean = total / len(values)
+    spread = max(values) - min(values)
+    return round(mean + spread, 4)
+
+
